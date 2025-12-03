@@ -60,7 +60,7 @@ import { toast } from "sonner";
 import * as XLSX from "xlsx";
 
 // API Base URL
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
 
 // Types for X Analytics
 type XPeriod = "2hours" | "1day" | "1week";

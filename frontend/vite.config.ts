@@ -10,7 +10,15 @@ export default defineConfig(({ mode }) => ({
     port: 8080,
     allowedHosts: [
       "theological-kaydence-inconvertibly.ngrok-free.dev",
+      "conferval-mi-unequally.ngrok-free.dev",
     ],
+
+    proxy: {
+      "/api": {
+        target: "http://localhost:8000",
+        changeOrigin: true,
+      },
+    },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
@@ -18,4 +26,5 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  
 }));

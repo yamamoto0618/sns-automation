@@ -39,6 +39,7 @@ origins = [
     "http://127.0.0.1:5173",
     "http://127.0.0.1:3000",
     "http://127.0.0.1:8080",
+    "https://conferval-mi-unequally.ngrok-free.dev"
 ]
 
 app.add_middleware(
@@ -79,6 +80,13 @@ async def startup_event():
     logger.info(f"Debug mode: {settings.DEBUG}")
     logger.info(f"Frontend URL: {settings.FRONTEND_URL}")
     logger.info(f"X Username: @{settings.X_USERNAME}")
+    
+    # Create database tables
+    if settings.DATABASE_URL:
+        from app.database import engine, Base
+        from app.models import ShortsScript
+        Base.metadata.create_all(bind=engine)
+        logger.info("Database tables created/verified")
 
 
 @app.on_event("shutdown")
